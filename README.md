@@ -52,17 +52,17 @@ Open [Administrator sign-in](http://localhost:3000/login). Check connectivity at
 
 ### Environment variables
 
-| Settings | Where to set them | Purpose |
-| --- | --- | --- |
-| `MONGODB_URI` | Backend | Local MongoDB URI or the Atlas driver URI with a database name. |
-| `APP_ORIGIN` | Backend | Exact frontend origin. Use http://localhost:3000 locally and the canonical HTTPS Vercel origin in production. |
-| `SESSION_SECRET` | Backend | A unique secret of at least 43 URL-safe characters. Keep it consistent across Express instances. |
-| `API_PROXY_SECRET` | Both services | A second, independent secret of at least 43 URL-safe characters. Leave blank locally. Set the same server-only value on Vercel and Render. |
-| `API_ORIGIN` | Frontend only | Express origin. Defaults to http://127.0.0.1:4000. Use its HTTPS origin on Vercel. |
-| `HOST, PORT, NODE_ENV` | Backend | Local defaults are 127.0.0.1, 4000, and development. Render supplies PORT. Use 0.0.0.0 and production on Render. |
-| `TRUSTED_PROXY_IPS` | Backend | Optional allowlist of ingress IPs for self-hosted production without API_PROXY_SECRET. |
-| `ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD` | Admin initializer only | Credentials supplied at provisioning time. |
-| `ENABLE_DEMO_SEED` | Demo seeder only | Explicit opt-in that defaults to false. |
+| Settings                                  | Where to set them      | Purpose                                                                                                                                    |
+| ----------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MONGODB_URI`                             | Backend                | Local MongoDB URI or the Atlas driver URI with a database name.                                                                            |
+| `APP_ORIGIN`                              | Backend                | Exact frontend origin. Use http://localhost:3000 locally and the canonical HTTPS Vercel origin in production.                              |
+| `SESSION_SECRET`                          | Backend                | A unique secret of at least 43 URL-safe characters. Keep it consistent across Express instances.                                           |
+| `API_PROXY_SECRET`                        | Both services          | A second, independent secret of at least 43 URL-safe characters. Leave blank locally. Set the same server-only value on Vercel and Render. |
+| `API_ORIGIN`                              | Frontend only          | Express origin. Defaults to http://127.0.0.1:4000. Use its HTTPS origin on Vercel.                                                         |
+| `HOST, PORT, NODE_ENV`                    | Backend                | Local defaults are 127.0.0.1, 4000, and development. Render supplies PORT. Use 0.0.0.0 and production on Render.                           |
+| `TRUSTED_PROXY_IPS`                       | Backend                | Optional allowlist of ingress IPs for self-hosted production without API_PROXY_SECRET.                                                     |
+| `ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD` | Admin initializer only | Credentials supplied at provisioning time.                                                                                                 |
+| `ENABLE_DEMO_SEED`                        | Demo seeder only       | Explicit opt-in that defaults to false.                                                                                                    |
 
 [Backend environment example](backend/.env.example) · [Frontend environment example](frontend/.env.example)
 
@@ -135,9 +135,9 @@ On Vercel and Render, the authenticated proxy conveys the browser's HTTPS status
 
 ### Referenced MongoDB modeling and indexes
 
-Patient documents reference the doctor through a MongoDB ObjectId. This keeps doctor documents small as the patient list grows and allows mutations and pagination to operate on individual records. The API uses lean projections and resolves related names or counts in batches. Compound indexes lead with the relevant equality filter, such as doctorId or specializationKey, then use createdAt and _id for the date bounds and stable ordering. Escaped prefix search operates on normalized keys. The initializer creates the declared indexes explicitly, and Express reuses one MongoDB pool for documents, sessions, and rate limits.
+Patient documents reference the doctor through a MongoDB ObjectId. This keeps doctor documents small as the patient list grows and allows mutations and pagination to operate on individual records. The API uses lean projections and resolves related names or counts in batches. Compound indexes lead with the relevant equality filter, such as doctorId or specializationKey, then use createdAt and \_id for the date bounds and stable ordering. Escaped prefix search operates on normalized keys. The initializer creates the declared indexes explicitly, and Express reuses one MongoDB pool for documents, sessions, and rate limits.
 
-Pagination caps page size at 50 and offsets at 10,000. Cursor pagination over createdAt and _id can handle deeper traversal. Exact counts and broad searches can become more expensive at higher volumes. Analytics starts with indexed UTC date bounds, returns compact aggregates, and caps the period at 366 days. Daily rollups are an option if repeated range scans become a bottleneck. [Index and query details](docs/TECHNICAL_DECISIONS.md#directory-queries-and-indexes)
+Pagination caps page size at 50 and offsets at 10,000. Cursor pagination over createdAt and \_id can handle deeper traversal. Exact counts and broad searches can become more expensive at higher volumes. Analytics starts with indexed UTC date bounds, returns compact aggregates, and caps the period at 366 days. Daily rollups are an option if repeated range scans become a bottleneck. [Index and query details](docs/TECHNICAL_DECISIONS.md#directory-queries-and-indexes)
 
 ### Server-side authorization and TanStack Query
 
@@ -153,16 +153,18 @@ Screenshots of the Doctor Tracker application.
 
 ![Doctor Tracker desktop dashboard](docs/screenshots/desktop-dashboard.png)
 
-### Desktop directories
+### Desktop doctors
 
 ![Desktop doctors directory with contact details, filters, and patient counts](docs/screenshots/desktop-doctors.png)
+
+### Desktop patients
 
 ![Desktop patients directory with conditions, assigned doctors, and record actions](docs/screenshots/desktop-patients.jpg)
 
 ### Mobile dashboard and patients
 
-| Dashboard | Patients |
-| --- | --- |
+| Dashboard                                                                                                           | Patients                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | ![Mobile dashboard with compact navigation, range controls, and total cards](docs/screenshots/mobile-dashboard.png) | ![Mobile patient directory with search, filters, and a scrollable table](docs/screenshots/mobile-patients.jpg) |
 
 ### Sign-in
@@ -173,11 +175,11 @@ Screenshots of the Doctor Tracker application.
 
 After deploying, verify the links in a private browser window and use **Reply All** on the original assignment email. Include all four links in the reply.
 
-| Required link | What to include |
-| --- | --- |
-| Frontend GitHub repository | The GitHub link to `frontend/` on the published branch. |
-| Backend GitHub repository | The GitHub link to `backend/` on the published branch. |
-| Live frontend | The production Vercel URL. Confirm reviewer sign-in works there. |
-| Live backend API | The production Render URL. Include its `/api/health` link for a quick public check. |
+| Required link              | What to include                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| Frontend GitHub repository | The GitHub link to `frontend/` on the published branch.                             |
+| Backend GitHub repository  | The GitHub link to `backend/` on the published branch.                              |
+| Live frontend              | The production Vercel URL. Confirm reviewer sign-in works there.                    |
+| Live backend API           | The production Render URL. Include its `/api/health` link for a quick public check. |
 
 If the repository is private, give the reviewers access. If login details are needed, supply the dedicated reviewer account privately. Keep a working local setup available for the interview.
