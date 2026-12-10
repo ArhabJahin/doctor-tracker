@@ -161,9 +161,9 @@ Screenshots of the Doctor Tracker application.
 
 ![Desktop patients directory with conditions, assigned doctors, and record actions](docs/screenshots/desktop-patients.jpg)
 
-### Mobile dashboard and patients
+### Mobile doctors and patients
 
-| Dashboard                                                                                                           | Patients                                                                                                       |
+| Doctors                                                                                                             | Patients                                                                                                       |
 | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | ![Mobile dashboard with compact navigation, range controls, and total cards](docs/screenshots/mobile-dashboard.png) | ![Mobile patient directory with search, filters, and a scrollable table](docs/screenshots/mobile-patients.jpg) |
 
