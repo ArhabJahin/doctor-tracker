@@ -10,6 +10,7 @@ const doctorRecord = contactRecord.extend({
 });
 const patientRecord = contactRecord.extend({ age: z.number(), gender: z.string(), condition: z.string(), doctorId: z.string() });
 const patientListRecord = patientRecord.extend({ doctorName: z.string().nullable() });
+const doctorOption = doctorRecord.pick({ id: true, name: true, hospital: true });
 
 export type DoctorRecord = z.infer<typeof doctorRecord>;
 export type PatientRecord = z.infer<typeof patientListRecord>;
@@ -32,6 +33,15 @@ function doctorPath(doctorId: string): `/api/v1/doctors/${string}` {
 
 export function getDoctors(query: URLSearchParams, signal?: AbortSignal) {
   return getListing("/api/v1/doctors", query, doctorRecord, signal);
+}
+
+export function getDoctorOptions(query: URLSearchParams, signal: AbortSignal) {
+  const params = new URLSearchParams(query);
+  params.set("view", "options");
+  return readApi(`/api/v1/doctors?${params}`, z.object({
+    data: z.array(doctorOption),
+    pagination: paginationSchema.omit({ total: true }),
+  }), { signal });
 }
 
 export async function getDoctor(doctorId: string, signal?: AbortSignal) {

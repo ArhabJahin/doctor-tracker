@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 
 import { objectId, readInput } from "../../lib/request-validation.js";
-import { createDoctor, getDoctor, listDoctors } from "./doctor.service.js";
+import { createDoctor, getDoctor, listDoctorOptions, listDoctors } from "./doctor.service.js";
 import { doctorBody, doctorListQuery } from "./doctor.validation.js";
 
 export const createDoctorRequest: RequestHandler = async (request, response) => {
@@ -12,7 +12,7 @@ export const createDoctorRequest: RequestHandler = async (request, response) => 
 
 export const listDoctorsRequest: RequestHandler = async (request, response) => {
   const query = readInput(doctorListQuery, request.query, "Invalid query parameters");
-  response.json(await listDoctors(query));
+  response.json(await (query.view === "options" ? listDoctorOptions(query) : listDoctors(query)));
 };
 
 export const getDoctorRequest: RequestHandler = async (request, response) => {

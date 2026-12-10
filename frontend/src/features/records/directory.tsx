@@ -64,6 +64,13 @@ export function Directory<T extends { id: string }>({ title, description, level,
   const listing = results.data;
   const beyondFirst = (listing?.pagination.page ?? 1) > 1;
 
+  useEffect(() => {
+    if (!listing || !results.isSuccess || results.isFetching || results.isPlaceholderData) return;
+    const { page, limit, total } = listing.pagination;
+    const lastPage = Math.max(1, Math.ceil(total / limit));
+    if (page > lastPage && listing.data.length === 0) setPage(lastPage, true);
+  }, [listing, results.isSuccess, results.isFetching, results.isPlaceholderData, setPage]);
+
   const reset = <Button type="button" variant="outline" onClick={() => { clearSearchAndFilters(); resetSearch((value) => value + 1); }}>Clear search and filters</Button>;
 
   return (

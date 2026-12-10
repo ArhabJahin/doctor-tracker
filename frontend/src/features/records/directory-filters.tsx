@@ -16,7 +16,7 @@ function FilterInput({ field, query }: { field: FilterField; query: URLSearchPar
   if (field.type === "doctor") return <DoctorPicker id={id} value={value} />;
 
   return (
-    <Field className="gap-2">
+    <Field className="min-w-0 gap-2">
       <FieldLabel htmlFor={id}>{field.label}</FieldLabel>
       {field.type === "select" ? (
         <select id={id} name={field.name} defaultValue={value} className="h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm">
@@ -56,7 +56,7 @@ export function DirectoryFilters({ title, filters, query, onApply, onClear }: {
     <>
       <FilterDialog title={`Filter ${title.toLowerCase()}`} count={count} open={open} onOpenChange={(next) => { setError(""); setOpen(next); }}>
         <form onSubmit={apply} className="flex flex-col gap-6 p-5">
-          <FieldGroup className="grid gap-4 sm:grid-cols-2">
+          <FieldGroup className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
             {filters.map((field) => <FilterInput key={field.name} field={field} query={query} />)}
           </FieldGroup>
           {error && <FieldError>{error}</FieldError>}

@@ -19,6 +19,7 @@ const environment = databaseEnvironment.extend({
       (value === origin.origin || value === `${origin.origin}/`);
   }).transform((value) => new URL(value).origin),
   SESSION_SECRET: z.string().regex(/^[A-Za-z0-9_-]{43,}$/u),
+  API_PROXY_SECRET: z.union([z.literal(""), z.string().regex(/^[A-Za-z0-9_-]{43,}$/u)]).default(""),
   TRUSTED_PROXY_IPS: trustedProxies,
 }).superRefine((config, context) => {
   if (config.NODE_ENV !== "production") return;
@@ -26,8 +27,8 @@ const environment = databaseEnvironment.extend({
   if (!config.APP_ORIGIN.startsWith("https://")) {
     context.addIssue({ code: "custom", path: ["APP_ORIGIN"], message: "HTTPS is required" });
   }
-  if (config.TRUSTED_PROXY_IPS.length === 0) {
-    context.addIssue({ code: "custom", path: ["TRUSTED_PROXY_IPS"], message: "A trusted ingress is required" });
+  if (!config.API_PROXY_SECRET && config.TRUSTED_PROXY_IPS.length === 0) {
+    context.addIssue({ code: "custom", path: ["API_PROXY_SECRET"], message: "A trusted ingress is required" });
   }
 });
 

@@ -45,7 +45,7 @@ export function PatientForm(props: Props) {
     try {
       await mutation.mutateAsync(input);
       setOpen(false);
-      refreshPatients(client, doctorId);
+      refreshPatients(client, doctorId, !editing);
       notify({ variant: "success", title: editing ? "Patient updated" : "Patient added" });
     } catch (error) {
       const message = apiErrorMessage(error, "Could not save the patient. Try again.");

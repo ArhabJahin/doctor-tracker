@@ -1,6 +1,6 @@
 import type { QueryFilter, Types } from "mongoose";
 
-import { creationDateFilter, listOffset, literalPrefix, newestFirst, pagination, phonePrefixes } from "../../lib/list-query.js";
+import { creationDateFilter, hasNextListPage, listOffset, literalPrefix, newestFirst, pagination, phonePrefixes } from "../../lib/list-query.js";
 import { ApiError } from "../../middleware/errors.js";
 import { Patient } from "../patients/patient.model.js";
 import { Doctor } from "./doctor.model.js";
@@ -32,7 +32,7 @@ export async function requireDoctorName(id: Types.ObjectId) {
   return doctor.name;
 }
 
-export async function listDoctors(query: DoctorListQuery) {
+function buildDoctorFilter(query: DoctorListQuery) {
   const filter: DoctorFilter = {};
   const createdAt = creationDateFilter(query);
 
@@ -47,6 +47,22 @@ export async function listDoctors(query: DoctorListQuery) {
     ];
   }
 
+  return filter;
+}
+
+export async function listDoctorOptions(query: DoctorListQuery) {
+  const { page, limit } = query;
+  const records = await Doctor.find(buildDoctorFilter(query)).select("_id name hospital").sort(newestFirst)
+    .skip(listOffset(query)).limit(limit + 1).lean().exec();
+
+  return {
+    data: records.slice(0, limit).map(({ _id, name, hospital }) => ({ id: _id.toHexString(), name, hospital })),
+    pagination: { page, limit, hasNextPage: hasNextListPage(query, records.length > limit) },
+  };
+}
+
+export async function listDoctors(query: DoctorListQuery) {
+  const filter = buildDoctorFilter(query);
   const count = Doctor.countDocuments(filter);
   if (Object.keys(filter).length === 0) count.hint("_id_");
 

@@ -18,7 +18,7 @@ const guestSessionMs = 10 * 60 * 1000;
 const adminSessionMs = 8 * 60 * 60 * 1000;
 export const sessionCollection = "sessions";
 
-export function configureSession(secret: string, secure: boolean) {
+export function configureSession(secret: string, secure: boolean, authenticatedProxy = false) {
   const name = secure ? "__Host-doctor-tracker.sid" : "doctor-tracker.sid";
   const cookie = { path: "/", httpOnly: true, secure, sameSite: "lax" as const };
   const store = MongoStore.create({
@@ -35,6 +35,7 @@ export function configureSession(secret: string, secure: boolean) {
       name,
       secret,
       store,
+      proxy: authenticatedProxy || undefined,
       resave: false,
       saveUninitialized: false,
       cookie: { ...cookie, maxAge: guestSessionMs },

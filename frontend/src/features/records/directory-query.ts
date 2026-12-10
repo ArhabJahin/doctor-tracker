@@ -18,8 +18,8 @@ export const doctorFilters: readonly FilterField[] = [
 
 export const patientFilters: readonly FilterField[] = [
   { name: "condition", label: "Condition", type: "text", maxLength: 160 },
-  { name: "doctorId", label: "Assigned doctor", type: "doctor" },
   { name: "gender", label: "Gender", type: "select", options: genders.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) })) },
+  { name: "doctorId", label: "Assigned doctor", type: "doctor" },
   ...dateFilters,
 ];
 

@@ -13,6 +13,7 @@ export const doctorBody = z.strictObject({
 });
 
 export const doctorListQuery = listQuery.safeExtend({
+  view: z.literal("options").optional(),
   specialization: textField(120).transform(normalizeSearchKey).optional(),
   hospital: textField(160).transform(normalizeSearchKey).optional(),
 });

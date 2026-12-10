@@ -63,9 +63,9 @@ export function useDirectory(path: string, filters: readonly FilterField[], priv
     return urlFor(path, next);
   }
 
-  function setPage(page: number) {
-    updateLocation(path, { page: page === 1 ? "" : String(page) });
-  }
+  const setPage = useCallback((page: number, replace = false) => {
+    updateLocation(path, { page: page === 1 ? "" : String(page) }, replace);
+  }, [path]);
 
   return { query, search, applyFilters, clearFilters, clearSearchAndFilters, pageHref, setPage };
 }

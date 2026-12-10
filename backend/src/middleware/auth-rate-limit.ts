@@ -4,6 +4,7 @@ import ipaddr from "ipaddr.js";
 import { MongoServerError } from "mongodb";
 
 import { getDatabase } from "../config/database.js";
+import { sessionIsActive } from "../features/auth/auth-session.js";
 import { ApiError } from "./errors.js";
 
 export const authRateCollection = "auth_rate_limits";
@@ -20,9 +21,15 @@ export function limitAuthAttempts(action: "login" | "csrf", limit: number, secre
   const collection = getDatabase().collection<{ _id: string; attempts: number; expiresAt: Date }>(authRateCollection);
 
   return async (request, response, next) => {
+    // Reusing a signed-in session's existing token does not create a guest session.
+    if (action === "csrf" && request.session.userId && request.session.csrfToken && sessionIsActive(request)) {
+      next();
+      return;
+    }
+
     const now = Date.now();
     const expiresAt = new Date((Math.floor(now / windowMs) + 1) * windowMs);
-    const ip = networkKey(request.ip ?? request.socket.remoteAddress ?? "");
+    const ip = networkKey(response.locals.proxyClientIp ?? request.ip ?? request.socket.remoteAddress ?? "");
     const key = createHmac("sha256", secret).update(`${action}:${ip}:${expiresAt.getTime()}`).digest("hex");
     const update = { $inc: { attempts: 1 }, $setOnInsert: { expiresAt } };
     const options = { returnDocument: "after" as const, projection: { attempts: 1 } };

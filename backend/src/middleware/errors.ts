@@ -11,9 +11,9 @@ export const notFound: RequestHandler = (_request, response) => {
   response.status(404).json({ error: { message: "Route not found" } });
 };
 
-export const handleError: ErrorRequestHandler = (error: unknown, request, response, next) => {
+export const handleError: ErrorRequestHandler = (error: unknown, _request, response, next) => {
   if (response.headersSent) {
-    next(error);
+    next(new Error("API response failed after headers were sent"));
     return;
   }
 
@@ -29,7 +29,6 @@ export const handleError: ErrorRequestHandler = (error: unknown, request, respon
     return;
   }
 
-  const errorType = error instanceof Error ? error.name : "Unknown error";
-  console.error(`${request.method} request failed (${errorType})`);
+  console.error("Unexpected API request failure");
   response.status(500).json({ error: { message: "Internal Server Error" } });
 };

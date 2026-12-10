@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { normalizePhone, normalizeSearchKey } from "./normalization.js";
 import { textField } from "./request-validation.js";
+import { shiftUtcDays, utcMidnight } from "./utc-date.js";
 
 const maxOffset = 10_000;
 const positiveInteger = z.string().regex(/^[1-9]\d{0,4}$/u).transform(Number);
@@ -25,14 +26,17 @@ export function listOffset({ page, limit }: PageQuery) {
   return (page - 1) * limit;
 }
 
+export function hasNextListPage({ page, limit }: PageQuery, hasMore: boolean) {
+  return hasMore && listOffset({ page: page + 1, limit }) <= maxOffset;
+}
+
 export function pagination({ page, limit }: PageQuery, total: number) {
-  const nextOffset = page * limit;
   return {
     page,
     limit,
     total,
     totalPages: Math.ceil(total / limit),
-    hasNextPage: nextOffset < total && nextOffset <= maxOffset,
+    hasNextPage: hasNextListPage({ page, limit }, page * limit < total),
   };
 }
 
@@ -40,12 +44,8 @@ export function creationDateFilter({ dateFrom, dateTo }: Pick<ListQuery, "dateFr
   if (!dateFrom && !dateTo) return undefined;
 
   const range: { $gte?: Date; $lt?: Date } = {};
-  if (dateFrom) range.$gte = new Date(`${dateFrom}T00:00:00.000Z`);
-  if (dateTo) {
-    const end = new Date(`${dateTo}T00:00:00.000Z`);
-    end.setUTCDate(end.getUTCDate() + 1);
-    range.$lt = end;
-  }
+  if (dateFrom) range.$gte = utcMidnight(dateFrom);
+  if (dateTo) range.$lt = shiftUtcDays(utcMidnight(dateTo), 1);
 
   // The application builds the operators from validated dates.
   return trusted(range);

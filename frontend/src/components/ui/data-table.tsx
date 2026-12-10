@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 
 export type Column<T> = { key: string; title: string; cell: (record: T) => ReactNode; className?: string };
 
-export function DataTable<T extends { id: string }>({ label, columns, rows, empty }: {
-  label: string; columns: readonly Column<T>[]; rows: readonly T[]; empty?: ReactNode;
+export function DataTable<T extends { id: string }>({ label, columns, rows, empty, tableClassName }: {
+  label: string; columns: readonly Column<T>[]; rows: readonly T[]; empty?: ReactNode; tableClassName?: string;
 }) {
   const hasRows = rows.length > 0;
 
@@ -13,7 +13,7 @@ export function DataTable<T extends { id: string }>({ label, columns, rows, empt
     <>
       {hasRows && <p className="border-t px-4 py-2 text-xs text-secondary-strong sm:hidden">Scroll the table to see more columns.</p>}
       <div role="region" aria-label={`${label} table`} tabIndex={hasRows ? 0 : undefined} className={cn("w-full overflow-x-auto focus-visible:outline-offset-[-2px]", !hasRows && "hidden sm:block")}>
-        <table className="w-full min-w-[660px] border-separate border-spacing-0 text-left text-sm">
+        <table className={cn("w-full min-w-[660px] border-separate border-spacing-0 text-left text-sm", tableClassName)}>
           <caption className="sr-only">{label}</caption>
           <thead className="bg-muted text-secondary-strong">
             <tr>

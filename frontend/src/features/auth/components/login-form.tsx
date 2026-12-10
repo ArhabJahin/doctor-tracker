@@ -44,7 +44,7 @@ export function LoginForm() {
 
   return (
     <form method="post" onSubmit={handleSubmit(signIn)} noValidate>
-      <FieldGroup className="gap-5 xl:gap-6">
+      <FieldGroup className="gap-[clamp(0.875rem,2.7dvh,1.5rem)]">
         <Field data-invalid={!!errors.email} className="gap-2">
           <FieldLabel htmlFor="email" className="xl:text-base">Email address</FieldLabel>
           <div className="relative">
@@ -58,7 +58,7 @@ export function LoginForm() {
               required
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? "email-error" : undefined}
-              className="h-[52px] pl-11 md:text-[15px] xl:h-[60px] xl:text-base"
+              className="h-[52px] pl-11 md:text-[15px] xl:h-[clamp(3rem,7.25dvh,3.75rem)] xl:text-base"
               {...register("email")}
             />
           </div>
@@ -76,7 +76,7 @@ export function LoginForm() {
               required
               aria-invalid={!!errors.password}
               aria-describedby={errors.password ? "password-error" : undefined}
-              className="h-[52px] pr-[52px] pl-11 md:text-[15px] xl:h-[60px] xl:text-base"
+              className="h-[52px] pr-[52px] pl-11 md:text-[15px] xl:h-[clamp(3rem,7.25dvh,3.75rem)] xl:text-base"
               {...register("password")}
             />
             <Button type="button" size="icon" variant="ghost" className="absolute top-1/2 right-1 -translate-y-1/2 text-secondary-strong" aria-label={visible ? "Hide password" : "Show password"} aria-controls="password" onClick={() => setVisible((value) => !value)}>
@@ -86,7 +86,7 @@ export function LoginForm() {
           {errors.password && <FieldError id="password-error">{errors.password.message}</FieldError>}
         </Field>
         {errors.root?.message && <FieldError className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2.5">{errors.root.message}</FieldError>}
-        <Button type="submit" size="lg" className="mt-2 h-[52px] text-[15px] xl:mt-3 xl:h-[62px] xl:text-[17px]" disabled={isSubmitting} aria-busy={isSubmitting}>
+        <Button type="submit" size="lg" className="mt-2 h-[52px] text-[15px] xl:h-[clamp(3rem,7.4dvh,3.875rem)] xl:text-[17px]" disabled={isSubmitting} aria-busy={isSubmitting}>
           {isSubmitting ? "Signing in…" : "Sign in"}
           {isSubmitting ? <LoaderCircle aria-hidden="true" data-icon="inline-end" className="motion-safe:animate-spin" /> : <ArrowRight aria-hidden="true" data-icon="inline-end" />}
         </Button>

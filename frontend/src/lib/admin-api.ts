@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { cache } from "react";
 
 import { getApiOrigin } from "@/config/api-origin";
+import { forwardIngressHeaders } from "@/lib/api-forwarding";
 
 export const getAdminApiHeaders = cache(async () => {
   const incoming = await headers();
@@ -14,8 +15,7 @@ export const getAdminApiHeaders = cache(async () => {
 
   const upstream = new Headers();
   if (cookie) upstream.set("Cookie", cookie);
-  const forwardedProtocol = incoming.get("x-forwarded-proto");
-  if (forwardedProtocol) upstream.set("X-Forwarded-Proto", forwardedProtocol);
+  forwardIngressHeaders(incoming, upstream);
   return upstream;
 });
 

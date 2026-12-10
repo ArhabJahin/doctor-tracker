@@ -12,6 +12,7 @@
     "start": "node --env-file-if-exists=.env dist/server.js",
     "db:indexes": "node --env-file-if-exists=.env --import tsx src/scripts/init-indexes.ts",
     "db:seed-admin": "node --env-file-if-exists=.env --import tsx src/scripts/seed-admin.ts",
+    "db:seed-demo": "node --env-file-if-exists=.env --import tsx src/scripts/seed-demo.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
