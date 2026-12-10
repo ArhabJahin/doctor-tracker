@@ -36,6 +36,7 @@
 - Rearranged patient filters into balanced rows for patient attributes, doctor selection, and registration dates. The layout stacks on narrow screens and hides the page indicator when the doctor picker has only one page.
 - Configured Render Free explicitly, expanded Git exclusions for credentials and local deployment artifacts, and documented free-tier reviewer provisioning. Verified the compiled Express startup, public health response, authenticated proxy gate, trusted origin, and CSRF behavior. The Git index, repository history, and eligible working files showed no matches for known local credentials or the scanned credential patterns.
 - Updated the README with the recruiter’s four required links, the Reply All submission step, and clearer local setup and production secret instructions.
+- Updated README image paths for the replacement PNGs and restored the desktop and mobile patient screenshots from the earlier demo capture.
 
 ## Remaining submission steps
 

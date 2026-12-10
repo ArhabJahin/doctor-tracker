@@ -147,15 +147,15 @@ Recharts loads only on the dashboard when there is data to display. MongoDB supp
 
 ## Visual Evidence
 
-Captured from the compiled application using the fictional demo database.
+Screenshots of the Doctor Tracker application.
 
 ### Desktop dashboard
 
-![Desktop dashboard showing totals, registration trends, patient distribution, and recent registrations](docs/screenshots/desktop-dashboard.jpg)
+![Doctor Tracker desktop dashboard](docs/screenshots/desktop-dashboard.png)
 
 ### Desktop directories
 
-![Desktop doctors directory with contact details, filters, and patient counts](docs/screenshots/desktop-doctors.jpg)
+![Desktop doctors directory with contact details, filters, and patient counts](docs/screenshots/desktop-doctors.png)
 
 ![Desktop patients directory with conditions, assigned doctors, and record actions](docs/screenshots/desktop-patients.jpg)
 
@@ -163,11 +163,11 @@ Captured from the compiled application using the fictional demo database.
 
 | Dashboard | Patients |
 | --- | --- |
-| ![Mobile dashboard with compact navigation, range controls, and total cards](docs/screenshots/mobile-dashboard.jpg) | ![Mobile patient directory with search, filters, and a scrollable table](docs/screenshots/mobile-patients.jpg) |
+| ![Mobile dashboard with compact navigation, range controls, and total cards](docs/screenshots/mobile-dashboard.png) | ![Mobile patient directory with search, filters, and a scrollable table](docs/screenshots/mobile-patients.jpg) |
 
 ### Sign-in
 
-![Desktop administrator sign-in page](docs/screenshots/login.jpg)
+![Desktop administrator sign-in page](docs/screenshots/login.png)
 
 ## Submission Checklist
 
