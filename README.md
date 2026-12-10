@@ -4,6 +4,19 @@
 
 Doctor Tracker gives healthcare administrators one secure workspace to manage doctors and their patients. Search and filter the directories, register patients under the right doctor, and track registration patterns and patient distribution from a dashboard backed by live database results.
 
+## Live Deployment Links
+
+| Service                       | Link                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| Frontend and reviewer sign-in | [doctor-tracker-brown-one.vercel.app](https://doctor-tracker-brown-one.vercel.app)   |
+| Public Vercel alias           | [doctor-tracker-arhab3.vercel.app](https://doctor-tracker-arhab3.vercel.app/)        |
+| Backend API                   | [doctor-tracker-api-jdc6.onrender.com](https://doctor-tracker-api-jdc6.onrender.com) |
+| Backend health                | [Check API health](https://doctor-tracker-api-jdc6.onrender.com/api/health)          |
+
+### Reviewer sign-in
+
+Use the frontend and reviewer sign-in link above. Reviewer credentials are shared privately with the submission.
+
 ## Setup Guide
 
 Use Node.js 24 LTS, npm, and MongoDB 8. Run MongoDB locally for development, or configure a separate Atlas development database. Run the following commands from PowerShell.

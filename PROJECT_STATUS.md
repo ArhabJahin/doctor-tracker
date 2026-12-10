@@ -40,4 +40,4 @@
 
 ## Remaining submission steps
 
-- With authorized account access, publish the GitHub repository and deploy to Vercel, Render, and MongoDB Atlas. Verify the real HTTPS ingress and submit the hosted and repository links with privately shared review credentials if needed.
+- Documented the hosted Vercel and Render URLs in the README. The Render health endpoint returned `200`, and unauthenticated access on the primary Vercel origin returned `401`. Verify reviewer sign-in and share the hosted and repository links with the reviewer credentials privately if needed.
