@@ -15,9 +15,9 @@ Doctor Tracker gives healthcare administrators one secure workspace to manage do
 
 ### Sign-in credentials
 
-Email: jahin@gmail.com
-Password: 123456789123456
-<Before log in check the Backend health link to start the backend server>
+Email: jahin@gmail.com  
+Password: 123456789123456  
+Before log in check the Backend health link to start the backend server
 
 ## Setup Guide
 
