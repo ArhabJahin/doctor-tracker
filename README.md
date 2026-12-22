@@ -13,9 +13,11 @@ Doctor Tracker gives healthcare administrators one secure workspace to manage do
 | Backend API                   | [doctor-tracker-api-jdc6.onrender.com](https://doctor-tracker-api-jdc6.onrender.com) |
 | Backend health                | [Check API health](https://doctor-tracker-api-jdc6.onrender.com/api/health)          |
 
-### Reviewer sign-in
+### Sign-in credentials
 
-Use the frontend and reviewer sign-in link above. Reviewer credentials are shared privately with the submission.
+Email: jahin@gmail.com
+Password: 123456789123456
+<Before log in check the Backend health link to start the backend server>
 
 ## Setup Guide
 
